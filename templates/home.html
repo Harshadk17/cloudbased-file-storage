@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Your Files</h2>
+
+<a href="/upload" class="btn btn-primary mb-3">Upload File</a>
+
+<ul class="list-group">
+    {% for file in files %}
+        <li class="list-group-item">
+            {{ file.file_name }}
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

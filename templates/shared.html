@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Files Shared With You</h2>
+
+<ul class="list-group">
+    {% for file in files %}
+        <li class="list-group-item">{{ file.file_name }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

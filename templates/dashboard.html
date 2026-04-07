@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Your Files</h2>
+
+<a href="/upload" class="btn btn-success mb-3">Upload File</a>
+
+<table class="table">
+    <tr>
+        <th>File Name</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for file in my_files %}
+    <tr>
+        <td>{{ file.file_name }}</td>
+        <td>
+            <a href="/share/{{ file.id }}" class="btn btn-warning btn-sm">Share</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+<hr>
+
+<h2>Files Shared With You</h2>
+
+<table class="table">
+    <tr>
+        <th>File Name</th>
+        <th>Owner</th>
+    </tr>
+
+    {% for item in shared_files %}
+    <tr>
+        <td>{{ item.file.file_name }}</td>
+        <td>{{ item.file.user.username }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No shared files</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
